@@ -1,0 +1,68 @@
+/* Keyframe animation for the strobing/throbbing effect */
+@keyframes throb {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Container for the entire marker with strobing ring */
+.vehicle-marker-container {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+/* Base style for the strobing ring */
+.strobing-ring {
+  position: static;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  animation: throb 1.5s infinite ease-out;
+  z-index: 0; /* Ensures it's behind the solid marker */
+  /* background-color is set dynamically by the React component */
+}
+
+/*
+  This class will contain the solid circle and the icon.
+  The background color is set dynamically per vehicle.
+*/
+.solid-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1; /* Ensures the solid marker is on top of the ring */
+  border: 2px solid white; /* Add white border for better visibility */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3); /* Add subtle shadow */
+}
+
+.vehicle-icon {
+  /* font-size is controlled by the 'size' prop in React */
+  line-height: 1;
+  z-index: 2;
+  position: relative;
+  /* Add flex to ensure perfect centering of the icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5)); /* Add icon shadow for better contrast */
+}

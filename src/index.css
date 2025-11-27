@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text&display=swap');
+@import "tailwindcss";
+
+body{
+  background-color: oklch(96.7% 0.003 264.542);
+}
+.card-title{
+    margin-bottom: 0;
+}
+.profile-header{
+    margin: 0  auto;
+    margin-bottom: 10px;
+}
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+.font-dmserif {
+  font-family: 'DM Serif Text', serif;
+
+}
+@theme {
+/* Deep Indigo */
+--color-deep-indigo-h: 243;
+--color-deep-indigo-s: 60%;
+--color-deep-indigo-l: 51%;
+
+--color-deep-indigo-light: hsl(var(--color-deep-indigo-h), var(--color-deep-indigo-s), 70%);
+--color-deep-indigo:       hsl(var(--color-deep-indigo-h), var(--color-deep-indigo-s), var(--color-deep-indigo-l));
+--color-deep-indigo-dark:  hsl(var(--color-deep-indigo-h), var(--color-deep-indigo-s), 30%);
+
+/* Mining Red */
+--color-mining-red-h: 8;
+--color-mining-red-s: 82%;
+--color-mining-red-l: 54%;
+
+--color-mining-red-light: hsl(var(--color-mining-red-h), var(--color-mining-red-s), 70%);
+--color-mining-red:       hsl(var(--color-mining-red-h), var(--color-mining-red-s), var(--color-mining-red-l));
+--color-mining-red-dark:  hsl(var(--color-mining-red-h), var(--color-mining-red-s), 30%);
+
+/* Custom Colors */
+--color-custom-red: #EC3D24;
+--color-custom-blue: #4338CA;
+
+}
+
+/* Vehicle marker styles */
+.vehicle-marker-container {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.vehicle-status-ring {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 3px solid;
+  animation: statusThrob 2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.vehicle-icon {
+  font-size: 16px;
+  line-height: 1;
+  z-index: 1;
+}
+
+@keyframes statusThrob {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
